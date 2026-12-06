@@ -1,0 +1,39 @@
+let str1='hella';
+let str2='ellah';
+str1= returnString(str1);     
+str2= returnString(str2);
+// Normalizing spaces in multiple word string
+function returnString(str){
+    let fixed=''
+    for(let i of str){
+        if(i!=' '){
+            fixed+=i;
+        }
+    }
+    return fixed.toLowerCase();
+}
+// Creating the Object of character count
+function checkObj(str){
+    let obj={}
+    for(let ch of str)
+    {   
+        obj[ch]= (obj[ch] || 0) + 1;
+    }
+    return obj;
+}
+// Checking the Anagram
+function checkAnagram(str1,str2) {
+    if(str1.length != str2.length)
+    return false;
+
+    const obj1=checkObj(str1);
+    const obj2=checkObj(str2);
+
+    for (let key in obj2){
+        if(obj1[key]!=obj2[key])
+         return false;
+    }
+
+    return true;
+}
+checkAnagram(str1,str2);
