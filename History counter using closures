@@ -1,0 +1,62 @@
+
+function createHistoryCounter(){
+    let count=0;
+    let history = [];
+    let historyIterator=0;
+    function increment(){
+        history[historyIterator++]=++count;
+        return count;
+    }
+    function decrement(){
+        if(count>=1)
+        {
+            history[historyIterator++]=--count;
+            return count;
+        }
+        else return 0
+    }
+    function getCount(){                   
+        return count;
+    }
+    function reset(){
+        if(count){
+        history[historyIterator++]=count=0;
+        return "Reset successful count is now 0"
+        }
+        return "Already 0"
+    }
+    function showHistory(){
+        return history;
+    }
+    function clearHistory() {
+        return history=[];
+    }
+    return { increment , decrement , getCount , reset , showHistory , clearHistory}
+}
+
+let value=createHistoryCounter();
+let value2=createHistoryCounter();
+
+
+// value.count=999;
+console.log(value.increment())
+console.log(value2.increment())
+console.log(value.increment())
+console.log(value.reset())
+console.log(value.reset())
+console.log(value.reset())
+console.log(value.reset())
+console.log(value.reset())
+console.log(value.increment())
+console.log(value.decrement())
+console.log(value.decrement())
+console.log(value.showHistory())
+console.log(value.decrement())
+console.log(value2.getCount())
+console.log(value.clearHistory())
+
+console.log(value.count);
+
+console.log(value.showHistory())
+
+
