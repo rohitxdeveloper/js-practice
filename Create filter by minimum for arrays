@@ -1,0 +1,9 @@
+
+function createFilterByMin(minValue){
+    return function(value) {
+        return (value>minValue)
+    }
+}
+const scores=[11,44,23,76,34,75,63,23,55]
+let greaterThan15=createFilterByMin(15);
+console.log(scores.filter(greaterThan15))
